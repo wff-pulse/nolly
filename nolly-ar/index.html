@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ノーリーを呼ぼう AR</title>
+<meta name="description" content="カメラをかざすと、ふわふわのノーリーがあなたの目の前に。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<script type="module" src="model-viewer.min.js"></script>
+<style>
+:root{--red:#E8364F;--yellow:#FFD23F;--cyan:#00C8E6;--ink:#141418;--bg:#F6F5F2}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"M PLUS Rounded 1c",system-ui,sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:24px 16px 32px;gap:14px}
+h1{font-weight:800;font-size:clamp(24px,7vw,34px);letter-spacing:.04em;text-align:center}
+.bar{display:flex;gap:8px}.bar i{display:block;width:34px;height:6px;border-radius:3px}
+p.lead{font-weight:500;font-size:15px;line-height:1.7;text-align:center;color:#444}
+model-viewer{width:100%;max-width:520px;height:min(62vh,560px);background:radial-gradient(circle at 50% 40%,#fff,#e9e7e2);border-radius:28px;--poster-color:transparent}
+.ar-btn{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);border:0;border-radius:999px;padding:16px 28px;background:var(--ink);color:#fff;font:800 17px "M PLUS Rounded 1c",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);white-space:nowrap}
+.ar-btn::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--yellow);margin-right:10px;vertical-align:1px}
+.steps{max-width:520px;width:100%;background:#fff;border-radius:20px;padding:18px 20px;font-size:14px;line-height:1.8;font-weight:500}
+.steps b{font-weight:800}
+.note{font-size:12px;color:#777;text-align:center;line-height:1.7}
+.noar{display:none;font-size:13px;color:#a33;text-align:center}
+model-viewer[ar-status="failed"]~.noar{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>ノーリーを呼ぼう</h1>
+<div class="bar"><i style="background:var(--red)"></i><i style="background:var(--yellow)"></i><i style="background:var(--cyan)"></i></div>
+<p class="lead">カメラをかざすと、ふわふわのノーリーが<br>あなたの目の前にやってきます。</p>
+<model-viewer src="nolly.glb" ios-src="nolly.usdz" poster="poster.jpg" alt="ノーリーの3Dモデル"
+  ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor"
+  camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" camera-orbit="0deg 80deg auto">
+  <button slot="ar-button" class="ar-btn">ノーリーを部屋に呼ぶ</button>
+</model-viewer>
+<p class="noar">この端末ではARが使えないため、画面の中で回して見てください。</p>
+<div class="steps">
+<b>あそびかた</b><br>
+1. 「ノーリーを部屋に呼ぶ」をタップ<br>
+2. カメラを床や机に向けて、スマホをゆっくり動かす<br>
+3. ノーリーが現れたら、指で動かしたり大きさを変えたりできます
+</div>
+<p class="note">ほかのアプリでカメラを使っていると<br>ARが開けないことがあります。<br>そのときはアプリを閉じてからお試しください。<br>© WFF NOLLY</p>
+</main>
+</body>
+</html>
